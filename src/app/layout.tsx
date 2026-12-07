@@ -5,8 +5,8 @@ import { GmaHeader } from "@/components/GmaHeader";
 import { GmaFooter } from "@/components/GmaFooter";
 
 export const metadata: Metadata = {
-  title: "Geek Music Awards",
-  description: "Conheça os vencedores do Geek Music Awards 2026.",
+  title: "The Best Geek 2026",
+  description: "Conheça os vencedores do The Best Geek 2026.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

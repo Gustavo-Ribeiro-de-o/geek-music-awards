@@ -18,7 +18,7 @@ export function GmaHeader() {
       <div className="header__inner" style={{ justifyContent: "center" }}>
         <Link href="/" className="logo">
           <Sparkles size={20} className="logo__icon" />
-          <span>GEEK MUSIC <b>AWARDS</b></span>
+          <span>THE BEST <b>GEEK 2026</b></span>
         </Link>
       </div>
     </header>

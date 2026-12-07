@@ -14,7 +14,7 @@ export default function HomePage() {
   return (
     <section className="section section--top winners">
       <Reveal>
-        <span className="eyebrow"><Trophy size={14} /> Geek Music Awards 2026</span>
+        <span className="eyebrow"><Trophy size={14} /> The Best Geek 2026</span>
         <h1 className="page-title">Os vencedores</h1>
       </Reveal>
 
@@ -36,7 +36,7 @@ export default function HomePage() {
         <h2 className="nominees__title">Nossos parabéns para as indicações de 2026!!</h2>
         <p className="muted nominees__text">
           Parabéns a cada artista indicado, em todas as categorias! Vocês fizeram a primeira edição do
-          Geek Music Awards acontecer. Foram mais de 16 mil votos de uma comunidade que ouve, apoia e
+          The Best Geek 2026 acontecer. Foram mais de 16 mil votos de uma comunidade que ouve, apoia e
           acredita no trabalho de vocês. Ser indicado já é uma grande conquista: continuem criando,
           porque a cena geek é gigante por causa de vocês. Nos vemos em 2027!
         </p>

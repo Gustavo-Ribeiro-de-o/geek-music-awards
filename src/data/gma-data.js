@@ -1254,7 +1254,7 @@ const DEFAULT_SETTINGS = {
   votesPerUser: 3,
   eventDate: new Date("2026-12-19T19:00:00-03:00").toISOString(),
   eventLocation: "Indefinido",
-  eventBroadcast: "YouTube • Twitch • GMA App",
+  eventBroadcast: "YouTube • Twitch • The Best Geek App",
   schedule: [
     { time: "19:00", label: "Tapete roxo e recepção" },
     { time: "20:00", label: "Abertura oficial da cerimônia" },

@@ -33,7 +33,7 @@ export function WelcomeModal() {
           <div className="modal__icon modal__icon--success">
             <Code2 size={28} />
           </div>
-          <h3>Geek Music Awards</h3>
+          <h3>The Best Geek 2026</h3>
           <p className="muted">Este sistema foi desenvolvido manualmente por: <strong style={{ color: "var(--white)" }}>BachiraMusic</strong></p>
           <div className="modal__actions">
             <button className="btn btn--primary" style={{ width: "100%" }} onClick={afterCredit}>

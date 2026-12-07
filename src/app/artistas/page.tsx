@@ -20,7 +20,7 @@ export default function ArtistsPage() {
     <section className="section section--top">
       <Reveal>
         <h1 className="page-title">LENDAS</h1>
-        <p className="muted">Conheça todos os artistas que concorreram ao Geek Music Awards 2026.</p>
+        <p className="muted">Conheça todos os artistas que concorreram ao The Best Geek 2026.</p>
       </Reveal>
 
       <Reveal delay={80}>

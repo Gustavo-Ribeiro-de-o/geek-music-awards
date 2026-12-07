@@ -95,7 +95,7 @@ export default function EquipePage() {
         <div className="card admin-login__card">
           <ShieldCheck size={28} />
           <h2>Área da equipe</h2>
-          <p className="muted small">Insira sua senha caso você faça parte da equipe da GMW.</p>
+          <p className="muted small">Insira sua senha caso você faça parte da equipe do The Best Geek.</p>
           <input
             type="password"
             placeholder="Senha da equipe"

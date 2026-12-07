@@ -67,7 +67,7 @@ export function ArtistProfile({ artist, votingOpen }: { artist: any; votingOpen:
               {votingOpen ? (
                 <>Você pode votar em <strong style={{ color: "var(--white)" }}>{artist.name}</strong> para que ele seja eleito o melhor artista em sua categoria.</>
               ) : (
-                <><strong style={{ color: "var(--white)" }}>{artist.name}</strong> participou da primeira edição do Geek Music Awards, em 2026.</>
+                <><strong style={{ color: "var(--white)" }}>{artist.name}</strong> participou do The Best Geek 2026.</>
               )}
             </p>
           </Reveal>

@@ -177,7 +177,7 @@ function VoteModal({
         </div>
         <h3>Confirmar voto em {artist.name}?</h3>
         <p className="muted">
-          Categoria: <strong style={{ color: "var(--white)" }}>{category?.name}</strong>. Seu voto ajuda {artist.name} a subir no ranking geral do Geek Music Awards.
+          Categoria: <strong style={{ color: "var(--white)" }}>{category?.name}</strong>. Seu voto ajuda {artist.name} a subir no ranking geral do The Best Geek 2026.
         </p>
         <div className="modal__actions">
           <button className="btn btn--ghost" onClick={onBackToCategory}>Voltar</button>
