@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { useVote } from "./VoteProvider";
 
@@ -13,6 +14,33 @@ function handleCardAudioPlay(e: React.SyntheticEvent<HTMLAudioElement>) {
     activeCardAudio.pause();
   }
   activeCardAudio = audio;
+}
+
+// O navegador limita quantos players de áudio podem existir ao mesmo tempo
+// (no celular, cerca de 40), então cada card só carrega o áudio quando está
+// perto da tela e solta quando sai.
+function CardAudio({ src }: { src: string }) {
+  const ref = useRef<HTMLAudioElement>(null);
+
+  useEffect(() => {
+    const audio = ref.current;
+    if (!audio) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          if (!audio.getAttribute("src")) audio.src = src;
+        } else if (audio.paused && audio.getAttribute("src")) {
+          audio.removeAttribute("src");
+          audio.load();
+        }
+      },
+      { rootMargin: "300px" }
+    );
+    io.observe(audio);
+    return () => io.disconnect();
+  }, [src]);
+
+  return <audio ref={ref} controls preload="metadata" className="artist-card__audio" onPlay={handleCardAudioPlay} />;
 }
 
 type Artist = {
@@ -60,7 +88,7 @@ export function ArtistCard({ artist, votingOpen }: { artist: Artist; votingOpen:
                 "Ouça um trecho:"
               )}
             </p>
-            <audio controls preload="metadata" src={artist.clipUrl} className="artist-card__audio" onPlay={handleCardAudioPlay} />
+            <CardAudio src={artist.clipUrl} />
           </div>
         ) : (
           <p className="muted small">{artist.short}</p>
@@ -79,7 +107,6 @@ export function ArtistCard({ artist, votingOpen }: { artist: Artist; votingOpen:
             </button>
           )}
         </div>
-        {!votingOpen && <span className="badge badge--closed">Votação encerrada</span>}
       </div>
     </div>
   );

@@ -29,7 +29,7 @@ export function ArtistProfile({ artist, votingOpen }: { artist: any; votingOpen:
 
   return (
     <section className="artist-profile">
-      <Link href="/artistas" className="link-btn back-link">← Voltar aos artistas</Link>
+      <Link href="/" className="link-btn back-link">← Voltar</Link>
 
       <div
         className="artist-profile__banner"
