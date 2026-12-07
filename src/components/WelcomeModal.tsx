@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Code2, Vote } from "lucide-react";
+import { DEFAULT_SETTINGS } from "@/data/gma-data";
 
 const STORAGE_KEY = "gma-welcome-seen";
 
@@ -20,11 +21,14 @@ export function WelcomeModal() {
     setStep(null);
   };
 
+  // Com a votação encerrada, não mostra a explicação de como votar.
+  const afterCredit = () => (DEFAULT_SETTINGS.votingOpen ? setStep("votes") : closeAll());
+
   if (!step) return null;
 
   if (step === "credit") {
     return (
-      <div className="modal-overlay" onClick={() => setStep("votes")}>
+      <div className="modal-overlay" onClick={afterCredit}>
         <div className="modal" onClick={(e) => e.stopPropagation()}>
           <div className="modal__icon modal__icon--success">
             <Code2 size={28} />
@@ -32,7 +36,7 @@ export function WelcomeModal() {
           <h3>Geek Music Awards</h3>
           <p className="muted">Este sistema foi desenvolvido manualmente por: <strong style={{ color: "var(--white)" }}>BachiraMusic</strong></p>
           <div className="modal__actions">
-            <button className="btn btn--primary" style={{ width: "100%" }} onClick={() => setStep("votes")}>
+            <button className="btn btn--primary" style={{ width: "100%" }} onClick={afterCredit}>
               Fechar
             </button>
           </div>

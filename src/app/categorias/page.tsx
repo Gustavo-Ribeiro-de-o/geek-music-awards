@@ -16,7 +16,7 @@ export default function CategoriesPage() {
               <h3>{c.name}</h3>
               <p className="muted small">{c.desc}</p>
               <div className="category-card__footer">
-                <span className="badge badge--open">Votação aberta</span>
+                <span className="badge badge--closed">Votação encerrada</span>
               </div>
             </div>
           </Reveal>

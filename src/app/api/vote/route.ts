@@ -3,12 +3,17 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { checkRateLimit } from "@/lib/rateLimit";
-import { ARTISTS } from "@/data/gma-data";
+import { ARTISTS, DEFAULT_SETTINGS } from "@/data/gma-data";
 import { getTier, TIER_LABEL } from "@/lib/tiers";
 
 const MAX_VOTES_PER_TIER = Number(process.env.MAX_VOTES_PER_USER ?? "5");
 
 export async function POST(req: NextRequest) {
+  // Votação encerrada: o servidor recusa qualquer voto novo.
+  if (!DEFAULT_SETTINGS.votingOpen) {
+    return NextResponse.json({ error: "A votação está encerrada." }, { status: 403 });
+  }
+
   // 1. Precisa estar logado — sem sessão, sem voto. Esse é o ponto central:
   // o voto fica amarrado a um e-mail verificado, não a "esse navegador".
   const session = await getServerSession(authOptions);

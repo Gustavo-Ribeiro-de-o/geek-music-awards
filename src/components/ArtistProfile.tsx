@@ -64,7 +64,11 @@ export function ArtistProfile({ artist, votingOpen }: { artist: any; votingOpen:
         <div>
           <Reveal>
             <p className="muted">
-              Você pode votar em <strong style={{ color: "var(--white)" }}>{artist.name}</strong> para que ele seja eleito o melhor artista em sua categoria.
+              {votingOpen ? (
+                <>Você pode votar em <strong style={{ color: "var(--white)" }}>{artist.name}</strong> para que ele seja eleito o melhor artista em sua categoria.</>
+              ) : (
+                <><strong style={{ color: "var(--white)" }}>{artist.name}</strong> participou da primeira edição do Geek Music Awards, em 2026.</>
+              )}
             </p>
           </Reveal>
           <Reveal delay={80}>
@@ -93,7 +97,7 @@ export function ArtistProfile({ artist, votingOpen }: { artist: any; votingOpen:
 
         <Reveal delay={100} className="artist-profile__side">
           <div className="card side-card">
-            <span className="muted small">Vote e apoie {artist.name}</span>
+            <span className="muted small">{votingOpen ? "Vote e apoie" : "Acompanhe"} {artist.name}</span>
             {votingOpen ? (
               <button
                 className="btn btn--primary"

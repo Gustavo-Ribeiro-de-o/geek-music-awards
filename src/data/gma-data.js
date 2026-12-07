@@ -1249,7 +1249,7 @@ const DEFAULT_WINNERS = [
 ];
 
 const DEFAULT_SETTINGS = {
-  votingOpen: true,
+  votingOpen: false,
   votingEndsAt: new Date("2026-12-19T19:00:00-03:00").toISOString(),
   votesPerUser: 3,
   eventDate: new Date("2026-12-19T19:00:00-03:00").toISOString(),

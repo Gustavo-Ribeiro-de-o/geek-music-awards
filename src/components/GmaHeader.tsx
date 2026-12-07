@@ -44,7 +44,7 @@ export function GmaHeader() {
         </nav>
 
         <div className="header__actions">
-          <Link href="/artistas" className="btn btn--vote">VOTAR AGORA</Link>
+          <Link href="/" className="btn btn--vote">VENCEDORES</Link>
           <button className="menu-toggle" onClick={() => setMenuOpen((v) => !v)} aria-label="Menu">
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>

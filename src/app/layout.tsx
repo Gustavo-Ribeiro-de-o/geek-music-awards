@@ -6,7 +6,7 @@ import { GmaFooter } from "@/components/GmaFooter";
 
 export const metadata: Metadata = {
   title: "Geek Music Awards",
-  description: "Vote nos maiores nomes da música geek — com login por e-mail.",
+  description: "Conheça os vencedores do Geek Music Awards 2026.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
